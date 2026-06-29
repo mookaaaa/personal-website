@@ -1,35 +1,41 @@
 import Image from "next/image";
+import Link from "next/link";
+import SiteNav from "./components/SiteNav";
 
 const links = [
   {
     label: "Substack",
     title: "Writing",
-    href: "https://substack.com/@caitlinlanigan",
+    href: "/passions/writing",
     detail: "Essays, notes, and half-formed thoughts I want to keep working on.",
   },
   {
     label: "Strava",
     title: "Training",
-    href: "https://www.strava.com/athletes/caitlinlanigan",
+    href: "https://strava.app.link/CF5lABHpk4b",
     detail: "Runs, rides, routes, and whatever gets me outside.",
+    external: true,
   },
 ];
 
 const books = [
   {
-    title: "Reading now",
-    author: "Add title",
-    review: "A few notes on what I am reading and why I picked it up.",
+    title: "Markets & Trading",
+    author: "The World for Sale",
+    review:
+      "A running archive of commodity markets, trading books, and the machinery behind civilization.",
   },
   {
-    title: "Recent notes",
-    author: "Add title",
-    review: "What stuck, what did not, and whether I would recommend it.",
+    title: "Fiction",
+    author: "Lonesome Dove",
+    review:
+      "Books on grief, loyalty, ambition, and the before-and-after moments that change a life.",
   },
   {
-    title: "Next up",
-    author: "Add title",
-    review: "Books I want to read soon.",
+    title: "Life & Systems",
+    author: "Meditations",
+    review:
+      "Notes on discipline, health, institutions, and becoming a steadier version of myself.",
   },
 ];
 
@@ -241,31 +247,7 @@ export default function Home() {
           </aside>
 
           <div className="flex flex-col justify-between gap-10">
-          <nav
-            aria-label="Primary"
-            className="flex flex-wrap items-center justify-between gap-4 text-sm font-medium text-white/85"
-          >
-            <a className="text-white" href="#top">
-              Caitlin Lanigan
-            </a>
-            <div className="flex flex-wrap gap-4">
-              <a className="hover:text-white" href="#experience">
-                Experience
-              </a>
-              <a className="hover:text-white" href="#skills">
-                Skills
-              </a>
-              <a className="hover:text-white" href="#writing">
-                Writing
-              </a>
-              <a className="hover:text-white" href="#books">
-                Books
-              </a>
-              <a className="hover:text-white" href="#places">
-                Places
-              </a>
-            </div>
-          </nav>
+          <SiteNav tone="light" />
 
           <div id="top" className="max-w-3xl py-6 lg:py-12">
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-white/80">
@@ -282,15 +264,15 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#153224] shadow-sm transition hover:bg-[#eef5e8]"
-                href="#experience"
+                href="/experience"
               >
                 Experience
               </a>
               <a
                 className="rounded-full border border-white/50 px-5 py-3 text-sm font-semibold text-white transition hover:border-white"
-                href="#writing"
+                href="/passions"
               >
-                Writing
+                Passions
               </a>
             </div>
           </div>
@@ -300,31 +282,53 @@ export default function Home() {
             aria-labelledby="writing-title"
             className="grid gap-3 border-t border-white/25 pt-5 sm:grid-cols-2"
           >
-            {links.map((link) => (
-              <a
-                key={link.label}
-                className="group rounded-md border border-white/20 bg-white/90 p-5 shadow-sm backdrop-blur transition hover:bg-white"
-                href={link.href}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2f7b4e]">
-                  {link.label}
-                </p>
-                <h2
-                  id={link.label === "Substack" ? "writing-title" : undefined}
-                  className="mt-3 text-xl font-semibold text-[#153224]"
+            {links.map((link) => {
+              const card = (
+                <>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2f7b4e]">
+                    {link.label}
+                  </p>
+                  <h2
+                    id={
+                      link.label === "Substack" ? "writing-title" : undefined
+                    }
+                    className="mt-3 text-xl font-semibold text-[#153224]"
+                  >
+                    {link.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-6 text-[#5d7466]">
+                    {link.detail}
+                  </p>
+                  <span className="mt-5 inline-flex text-sm font-semibold text-[#1f7a45]">
+                    Open
+                  </span>
+                </>
+              );
+
+              if (link.external) {
+                return (
+                  <a
+                    key={link.label}
+                    className="group rounded-md border border-white/20 bg-white/90 p-5 shadow-sm backdrop-blur transition hover:bg-white"
+                    href={link.href}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {card}
+                  </a>
+                );
+              }
+
+              return (
+                <Link
+                  key={link.label}
+                  className="group rounded-md border border-white/20 bg-white/90 p-5 shadow-sm backdrop-blur transition hover:bg-white"
+                  href={link.href}
                 >
-                  {link.title}
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-[#5d7466]">
-                  {link.detail}
-                </p>
-                <span className="mt-5 inline-flex text-sm font-semibold text-[#1f7a45]">
-                  Open
-                </span>
-              </a>
-            ))}
+                  {card}
+                </Link>
+              );
+            })}
           </section>
         </div>
 
@@ -450,8 +454,12 @@ export default function Home() {
               id="books-title"
               className="mt-3 text-3xl font-semibold text-[#0e2419] sm:text-4xl"
             >
-              Reading notes
+              Bookshelf
             </h2>
+            <p className="mt-4 text-base leading-7 text-[#496553]">
+              A personal archive of the books shaping how I think about
+              markets, metals, health, grief, ambition, and systems.
+            </p>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {books.map((book) => (
@@ -471,6 +479,12 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <Link
+            className="mt-8 inline-flex rounded-full bg-[#153224] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2f7b4e]"
+            href="/passions/books"
+          >
+            Open the bookshelf
+          </Link>
         </div>
       </section>
 
