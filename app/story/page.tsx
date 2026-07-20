@@ -3,24 +3,24 @@ import PageHeader from "../components/PageHeader";
 
 const storyBlocks = [
   {
-    title: "Who I am",
+    title: "Who I Am",
     detail:
-      "I am a Texas A&M finance student drawn to commodity markets, energy systems, metals, and the people and institutions that move real things through the world.",
+      "I am a Texas A&M finance student interested in commodity markets, energy, metals, and the systems that move the world’s essential resources.",
   },
   {
-    title: "Where I come from",
+    title: "Where I Come From",
     detail:
-      "My background is a mix of Australian, British, and American identity, with Texas as the place where a lot of my ambition, work ethic, and professional direction became more concrete.",
+      "I have Australian, British, and American roots, with Texas shaping much of my ambition, work ethic, and professional direction.",
   },
   {
-    title: "What shaped me",
+    title: "What Shaped Me",
     detail:
-      "Travel, family, loss, school, trading floors, student leadership, fundraising work, and the habit of paying attention to how systems behave under pressure.",
+      "Travel, family, faith, education, leadership, and community involvement have all influenced how I see the world.",
   },
   {
-    title: "Why I think this way",
+    title: "Why I Think This Way",
     detail:
-      "I tend to look for the structure underneath the visible thing: the supply chain behind a price, the institution behind a decision, the routine behind a goal, and the story behind a person.",
+      "I naturally look beneath the surface—the supply chain behind a price, the institution behind a decision, the discipline behind a goal, and the story behind a person.",
   },
 ];
 
@@ -30,13 +30,13 @@ export default function StoryPage() {
       <PageHeader
         eyebrow="Origin and worldview"
         title="Story"
-        intro="This is the page for who I am, where I come from, what shaped me, and why I think the way I do. The hobbies live under Passions; this page is more about the through-line."
+        intro="What makes me, me!"
       />
 
       <section className="mx-auto grid max-w-6xl gap-8 px-6 pb-16 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:px-10">
-        <div className="overflow-hidden rounded-md border border-[#dbe8dc] bg-white shadow-sm">
+        <div className="overflow-hidden rounded-md shadow-sm">
           <Image
-            src="/headshotcaitlin.jpg"
+            src="/headshot-final.jpg"
             alt="Headshot of Caitlin Lanigan"
             width={1600}
             height={2400}

@@ -3,31 +3,22 @@ import PageHeader from "../components/PageHeader";
 const contactCards = [
   {
     title: "Email",
-    detail: "Add preferred email address here.",
-    action: "Email placeholder",
-  },
-  {
-    title: "Substack",
-    detail: "Essays, market notes, and longer-form thoughts live here.",
-    action: "Substack link placeholder",
+    detail: "clanigan26@tamu.edu",
+    action: "Email me",
   },
   {
     title: "LinkedIn",
-    detail: "Professional background, recruiting, and work updates.",
-    action: "LinkedIn link placeholder",
+    detail: "https://www.linkedin.com/in/caitlin-lanigan-24a421250/",
+    action: "Visit profile",
   },
 ];
 
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-[#f8fbf4] text-[#153224]">
-      <PageHeader
-        eyebrow="Get in touch"
-        title="Contact"
-        intro="A simple place for the links and contact details I want people to use. The exact URLs can be dropped in later without changing the structure."
-      />
+      <PageHeader eyebrow="Get in touch" title="Contact" intro="" />
 
-      <section className="mx-auto grid max-w-6xl gap-5 px-6 pb-16 sm:px-8 md:grid-cols-3 lg:px-10">
+      <section className="mx-auto grid max-w-6xl gap-5 px-6 pb-16 sm:px-8 md:grid-cols-2 lg:px-10">
         {contactCards.map((card) => (
           <article
             key={card.title}
@@ -36,12 +27,17 @@ export default function ContactPage() {
             <h2 className="text-2xl font-semibold text-[#0e2419]">
               {card.title}
             </h2>
-            <p className="mt-4 text-base leading-7 text-[#5d7466]">
+            <p className="mt-4 break-all text-base leading-7 text-[#5d7466]">
               {card.detail}
             </p>
-            <p className="mt-6 text-sm font-semibold text-[#1f7a45]">
+            <a
+              className="mt-6 inline-flex text-sm font-semibold text-[#1f7a45] transition hover:text-[#153224]"
+              href={card.title === "Email" ? `mailto:${card.detail}` : card.detail}
+              rel="noreferrer"
+              target="_blank"
+            >
               {card.action}
-            </p>
+            </a>
           </article>
         ))}
       </section>

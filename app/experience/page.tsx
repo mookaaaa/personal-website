@@ -1,67 +1,192 @@
 import PageHeader from "../components/PageHeader";
 
-const sections = [
+const experiences = [
   {
-    title: "Education",
-    items: [
-      "Texas A&M University finance, with a focus on markets, commodities, leadership, and applied investment work.",
-      "Trading, Risk & Investment Program member, building a foundation in physical and financial commodity markets.",
+    organization: "ExxonMobil",
+    location: "Houston, Texas",
+    role: "Trading Intern, Software Development / Crude & Power Analytics",
+    dates: "Summer 2026",
+    highlights: [
+      "Developing software tools and workflow improvements for crude trading analytics, market monitoring, and data organization.",
+      "Supporting crude trading teams with technical projects that improve speed, visibility, and usability of market information.",
+      "Collaborating across trading, analytics, and technology to translate commercial needs into practical technical solutions.",
     ],
   },
   {
-    title: "Work experience",
-    items: [
-      "ExxonMobil trading intern focused on software development, crude and power analytics, market monitoring, and workflow improvements.",
-      "Shell Trading floor intern supporting PJM power, environmental markets, commercial research, and market commentary.",
-      "Northwestern Mutual summer finance intern with exposure to client planning, portfolio growth, and risk conversations.",
+    organization: "Shell Trading",
+    location: "Houston, Texas",
+    role: "Trading Floor Intern",
+    dates: "January 2026 - May 2026",
+    highlights: [
+      "Built understanding of pricing, supply-demand fundamentals, and market positioning across power and environmental markets.",
+      "Supported research and market analysis related to PJM power, renewable energy credits, and broader commercial trading strategies.",
+      "Produced market commentary and trade idea analysis to communicate commercial insights clearly and quickly.",
     ],
   },
   {
-    title: "Leadership",
-    items: [
-      "Chief Strategy Officer, Commodities for the Adam C. Sinn '00 Student Investment Fund / Hedge Fund Class.",
-      "Vice President of Operations & Leadership Development for Aggie Scholars of Finance.",
-      "Student Assistant / Teaching Assistant for the Adam C. Sinn '00 Center for Investment Management.",
+    organization:
+      "Adam C. Sinn '00 Center for Investment Management, Texas A&M University",
+    location: "College Station, Texas",
+    role: "Student Assistant / Teaching Assistant",
+    dates: "August 2025 - Present",
+    highlights: [
+      "Support high-impact finance programs, student investment initiatives, and departmental operations.",
+      "Coordinate Finance Department events for students, faculty, alumni, and industry guests.",
+      "Meet with students to discuss finance program opportunities, recruiting pathways, and investment organizations.",
     ],
   },
   {
-    title: "Finance / trading / commodities",
-    items: [
-      "Research interests include crude, power, metals, environmental markets, supply-demand fundamentals, and geopolitical risk.",
-      "Selected work has focused on silver, rare earths, domestic supply chains, and strategic mineral security.",
+    organization: "Adam C. Sinn '00 Student Investment Fund / Hedge Fund Class",
+    location: "College Station, Texas",
+    role: "Chief Strategy Officer, Commodities / Former Chief Operating Officer",
+    dates: "Spring 2025 - Present",
+    highlights: [
+      "Guide commodities market research, trade idea development, and strategic direction across energy and metals themes.",
+      "Developed trade ideas across metals, crude oil, and power markets with emphasis on fundamentals, geopolitical risk, physical constraints, and positioning.",
+      "Built metals research around silver, rare earths, domestic supply chains, and strategic mineral security.",
     ],
   },
   {
-    title: "Projects",
-    items: [
-      "Built and supported tools for market information, data organization, and trading analytics workflows.",
-      "Managed MACK Ranch Farm Stays, including renovation, guest experience, partnerships, and small-business operations.",
+    organization: "Titans of Investing",
+    location: "College Station, Texas",
+    role: "Titan Group XXXIX",
+    dates: "January 2025 - Present",
+    highlights: [
+      "Selected for a leadership-focused investing program centered on global markets, ethics, business cycles, and long-term value creation.",
     ],
   },
   {
-    title: "Research or selected work",
-    items: [
-      "Commodities research across metals, crude oil, power markets, and industrial policy.",
-      "Market commentary and trade idea analysis designed to communicate commercial insight clearly and quickly.",
+    organization: "Aggie Scholars of Finance",
+    location: "College Station, Texas",
+    role: "Vice President of Operations & Leadership Development",
+    dates: "June 2024 - December 2025",
+    highlights: [
+      "Oversaw internal operations and leadership development initiatives supporting organizational growth and professional programming.",
+      "Helped coordinate finance-focused events and speaker sessions connecting members with industry professionals.",
+      "Mentored younger students interested in finance, investing, and recruiting pathways.",
     ],
   },
-];
-
-const selectedResearch = [
   {
-    title: "Silver: Monetary Metal, Industrial Input, and Market Signal",
-    category: "Metals / Markets",
-    href: "/papers/silver-analysis.pdf",
+    organization: "Texas A&M Triathlon Team",
+    location: "College Station, Texas",
+    role: "Member / Athlete",
+    dates: "April 2024 - Present",
+    highlights: [
+      "Balanced endurance training with academics, internships, leadership roles, and student investment responsibilities, demonstrating discipline and resilience.",
+    ],
   },
   {
-    title: "Rare Earths and the New Resource Nationalism",
-    category: "Metals / Geopolitics",
-    href: "/papers/swarf-paper.docx",
+    organization: "Aggie Engagement Center",
+    location: "College Station, Texas",
+    role: "Student Ambassador",
+    dates: "February 2024 - May 2024",
+    highlights: [
+      "Contacted 1,000+ former Texas A&M students on behalf of The Association of Former Students.",
+      "Provided institutional updates, secured $5,000 in donations, and maintained accurate alumni contact information.",
+    ],
   },
   {
-    title: "Groupthink: How Smart Groups Make Bad Decisions",
-    category: "Leadership / Decision-Making",
-    href: "/papers/groupthink-paper.pdf",
+    organization: "Trading, Risk & Investment Program (TRIP)",
+    location: "College Station, Texas",
+    role: "Group XVII Member",
+    dates: "November 2023 - Present",
+    highlights: [
+      "Selected for a multi-year program focused on physical and financial commodity trading, risk management, market analysis, and energy-sector internship placement.",
+      "Built knowledge of crude, power, metals, and environmental markets through simulations, market research, professional development, and industry engagement.",
+      "Pursued independent research in rare earth supply chains, silver market dislocations, and U.S. strategic mineral development.",
+    ],
+  },
+  {
+    organization: "Sky High for Kids",
+    location: "Houston, Texas",
+    role: "Activity Committee Member, Ladies Who Brunch / Clay Shoot Fundraising Initiatives",
+    dates: "June 2023 - Present",
+    highlights: [
+      "Support fundraising and donor engagement initiatives benefiting pediatric cancer research and patient comfort programs.",
+      "Help organize and promote fundraising events by engaging community members, donors, and energy industry professionals.",
+      "Previously led a campaign that raised $20,000 in support of children with life-threatening conditions.",
+    ],
+  },
+  {
+    organization: "Northwestern Mutual",
+    location: "Spring, Texas",
+    role: "Summer Finance Intern",
+    dates: "June 2023 - August 2023",
+    highlights: [
+      "Shadowed senior advisors in meetings with 10 clients, observing financial security assessment and tailored planning.",
+      "Assisted in reviewing strategies related to portfolio growth, risk management, and personalized financial planning.",
+    ],
+  },
+  {
+    organization: "International Affairs Conference",
+    location: "College Station, Texas",
+    role: "Delegate",
+    dates: "February 2023",
+    highlights: [
+      "Represented assigned country and policy interests in diplomacy, treaty-building, and international conflict simulations.",
+      "Collaborated with teams to negotiate terms, build coalitions, and advance strategic objectives under time-sensitive conditions.",
+    ],
+  },
+  {
+    organization: "Aggie Swim Club",
+    location: "College Station, Texas / USA",
+    role: "Swim Coach",
+    dates: "January 2023 - Present",
+    highlights: [
+      "Developed and implemented training programs focused on improving technique, stroke placement, speed, and style.",
+      "Wrote and structured practices for ages 3-15.",
+    ],
+  },
+  {
+    organization: "Gilbert Leadership Conference",
+    location: "College Station, Texas / USA",
+    role: "Delegate",
+    dates: "August 2022",
+    highlights: [
+      "Prepared for an end-of-semester leadership conference in Dallas through leadership development, service, and peer networking.",
+      "Built leadership qualities through involvement, character, service, and interaction with peers and mentors.",
+    ],
+  },
+  {
+    organization: "The Woodlands Swim Team",
+    location: "Spring, Texas / USA",
+    role: "Swim Coach",
+    dates: "January 2022 - August 2022",
+    highlights: [
+      "Developed and implemented training programs focused on improving technique, stroke placement, speed, and style.",
+      "Supervised class participants and enforced safety rules and regulations to prevent injury.",
+      "Coordinated and taught swimming lessons to children aged 3 to 15 years.",
+    ],
+  },
+  {
+    organization: "Hand Me Up Shop",
+    location: "Spring, Texas / USA",
+    role: "Salesfloor Assistant",
+    dates: "2021 & 2022",
+    highlights: [
+      "Created a welcoming environment for customers during their shopping experience.",
+      "Assisted in sorting and displaying clothes and items on the salesfloor.",
+    ],
+  },
+  {
+    organization: "Kumon Math and Reading Center",
+    location: "Spring, Texas / USA",
+    role: "Tutor",
+    dates: "March 2020 - August 2022",
+    highlights: [
+      "Worked and instructed students aged 3-16 with various math and reading assignments from basic math through calculus.",
+      "Managed student profiles and books in a timely and organized manner.",
+    ],
+  },
+  {
+    organization: "MACK Ranch Farm Stays",
+    location: "Bedias, Texas",
+    role: "Manager, Short-Term Rental Host",
+    dates: "August 2020 - Present",
+    highlights: [
+      "Launched and executed a business plan for a short-term rental operation, overseeing renovation of three cabins over three years.",
+      "Partnered with 6+ local businesses to promote local products, enhance guest experience, and drive additional revenue.",
+    ],
   },
 ];
 
@@ -71,74 +196,40 @@ export default function ExperiencePage() {
       <PageHeader
         eyebrow="Professional background"
         title="Experience"
-        intro="A polished view of my academic, professional, and leadership background - still personal, but more focused on the work, research, teams, and markets that have shaped my direction."
+        intro="A concise list of the work, leadership, and project experiences that have shaped my direction."
       />
 
       <section className="border-t border-[#dbe8dc] bg-white px-6 py-14 sm:px-8 lg:px-10">
-        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
-          {sections.map((section) => (
+        <div className="mx-auto max-w-6xl divide-y divide-[#dbe8dc] border-y border-[#dbe8dc]">
+          {experiences.map((experience) => (
             <article
-              key={section.title}
-              className="rounded-md border border-[#dbe8dc] bg-[#f8fbf4] p-6 shadow-sm"
+              key={`${experience.organization}-${experience.role}`}
+              className="grid gap-5 bg-white py-6 md:grid-cols-[0.72fr_1.28fr]"
             >
-              <h2 className="text-2xl font-semibold text-[#0e2419]">
-                {section.title}
-              </h2>
-              <ul className="mt-5 space-y-3 text-base leading-7 text-[#5d7466]">
-                {section.items.map((item) => (
-                  <li key={item} className="flex gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2f7b4e]">
+                  {experience.dates}
+                </p>
+                <h2 className="mt-3 text-xl font-semibold text-[#153224]">
+                  {experience.organization}
+                </h2>
+                <p className="mt-2 text-base font-semibold text-[#496553]">
+                  {experience.role}
+                </p>
+                <p className="mt-1 text-sm text-[#6b8174]">
+                  {experience.location}
+                </p>
+              </div>
+              <ul className="space-y-3 text-sm leading-6 text-[#5d7466] sm:text-base sm:leading-7">
+                {experience.highlights.map((highlight) => (
+                  <li key={highlight} className="flex gap-3">
                     <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2f7b4e]" />
-                    <span>{item}</span>
+                    <span>{highlight}</span>
                   </li>
                 ))}
               </ul>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="selected-research-title"
-        className="px-6 py-14 sm:px-8 lg:px-10"
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2f7b4e]">
-              Selected Research
-            </p>
-            <h2
-              id="selected-research-title"
-              className="mt-3 text-3xl font-semibold text-[#0e2419] sm:text-4xl"
-            >
-              Research tied to markets, commodities, and leadership
-            </h2>
-            <p className="mt-4 text-base leading-7 text-[#496553]">
-              A short professional shortlist of papers that strengthen my
-              finance, commodities, markets, leadership, and research profile.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {selectedResearch.map((paper) => (
-              <article
-                key={paper.title}
-                className="flex min-h-[220px] flex-col rounded-md border border-[#dbe8dc] bg-white p-6 shadow-sm"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2f7b4e]">
-                  {paper.category}
-                </p>
-                <h3 className="mt-5 text-2xl font-semibold leading-tight text-[#0e2419]">
-                  {paper.title}
-                </h3>
-                <a
-                  className="mt-auto pt-6 text-sm font-semibold text-[#1f7a45] transition hover:text-[#153224]"
-                  href={paper.href}
-                >
-                  Paper link placeholder
-                </a>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
     </main>

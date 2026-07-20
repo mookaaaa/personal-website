@@ -1,19 +1,14 @@
 import PageHeader from "../../components/PageHeader";
 
-const causes = [
-  {
-    title: "Childhood Cancer: Sky High for Kids & St. Jude",
-    detail:
-      "Childhood cancer is a cause close to my heart because there is something especially unfair about kids and families having to carry fear, treatment, uncertainty, and hope all at once.",
-    links: "Charity links, flyers, and future fundraiser materials placeholder",
-  },
-  {
-    title: "Mental Health & Suicide Loss Resources",
-    detail:
-      "Some causes become personal in a way that rearranges your sense of responsibility. This section will hold resources, reflections, and future projects connected to mental health, grief, and suicide loss support.",
-    links: "Resource links and project notes placeholder",
-  },
-];
+const cause = {
+  title: "Sky High for Kids",
+  detail:
+    "Sky High for Kids is the cause I care about most. It is a cause that feels deeply personal because it centers children and families facing fear, uncertainty, and medical hardship in a way that deserves more compassion and more support.",
+  linkLabel: "Visit Sky High for Kids",
+  linkHref: "https://skyhighforkids.org/",
+  flyerLabel: "View the 2027 Evening of Impact flyer",
+  flyerHref: "/2027%20Evening%20of%20Impact%20Flyer.pdf",
+};
 
 export default function CausesPage() {
   return (
@@ -21,27 +16,35 @@ export default function CausesPage() {
       <PageHeader
         eyebrow="Impact and care"
         title="Causes I Care About"
-        intro="Some causes become important because you read about them. Others become important because life makes them unable to ignore. This page is a space for the causes, charities, and projects I care about most - the ones tied to the kind of impact I hope to support with my time, work, and voice."
+        intro="One cause is especially close to me, and it deserves a clear place on this site."
       />
 
       <section className="border-t border-[#dbe8dc] bg-white px-6 py-14 sm:px-8 lg:px-10">
-        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
-          {causes.map((cause) => (
-            <article
-              key={cause.title}
-              className="rounded-md border border-[#dbe8dc] bg-[#f8fbf4] p-7 shadow-sm"
-            >
-              <h2 className="text-2xl font-semibold text-[#0e2419]">
-                {cause.title}
-              </h2>
-              <p className="mt-5 text-base leading-7 text-[#5d7466]">
-                {cause.detail}
-              </p>
-              <div className="mt-7 rounded-md border border-dashed border-[#b7d6bf] bg-white p-4 text-sm font-semibold text-[#496553]">
-                {cause.links}
-              </div>
-            </article>
-          ))}
+        <div className="mx-auto max-w-4xl">
+          <article className="rounded-md border border-[#dbe8dc] bg-[#f8fbf4] p-8 shadow-sm">
+            <h2 className="text-2xl font-semibold text-[#0e2419]">
+              {cause.title}
+            </h2>
+            <p className="mt-5 text-base leading-7 text-[#5d7466]">
+              {cause.detail}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                className="rounded-full bg-[#153224] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2f7b4e]"
+                href={cause.linkHref}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {cause.linkLabel}
+              </a>
+              <a
+                className="rounded-full border border-[#b7d6bf] px-5 py-3 text-sm font-semibold text-[#153224] transition hover:border-[#153224]"
+                href={cause.flyerHref}
+              >
+                {cause.flyerLabel}
+              </a>
+            </div>
+          </article>
         </div>
       </section>
     </main>

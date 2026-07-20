@@ -34,16 +34,6 @@ export default function SiteNav({ tone = "dark" }: SiteNavProps) {
             </Link>
           ))}
         </div>
-        <a
-          className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
-            isLight
-              ? "border-white/50 text-white hover:border-white"
-              : "border-[#b7d6bf] text-[#153224] hover:border-[#153224]"
-          }`}
-          href="#resume-placeholder"
-        >
-          Resume
-        </a>
       </div>
     </nav>
   );
